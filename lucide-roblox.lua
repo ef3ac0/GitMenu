@@ -1718,9 +1718,14 @@ local Icons = {
 
 return setmetatable(Icons, {
     __call = function(self, name)
-        if typeof(name) == "string" and name:find("rbxassetid://") then
+        if typeof(name) == "number" then
+            return "rbxassetid://" .. name
+        end
+
+        if typeof(name) == "string" and name:sub(1, 13) == "rbxassetid://" then
             return name
         end
-        return self[name] or false
+
+        return self[name] or ""
     end
 })
